@@ -2,6 +2,8 @@
 
 Henkilökohtaiset kotisivut. Tehty [Astrolla](https://astro.build) ja Reactilla, julkaistaan Vercelissä.
 
+Sivu: https://kotisivut-gold.vercel.app (julkaistaan automaattisesti `main`-haarasta)
+
 ## Kehitys
 
 ```sh
