@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/sivu.css';
+import { ajat } from '../data/ajat';
+
+interface Props { otsikko: string; kuvaus: string }
+const { otsikko, kuvaus } = Astro.props;
+---
+<!doctype html>
+<html lang="fi" data-aika="paiva">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{otsikko}</title>
+    <meta name="description" content={kuvaus} />
+    <meta property="og:title" content={otsikko} />
+    <meta property="og:description" content={kuvaus} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ ajat }}>
+      const tunti = new Date().getHours();
+      const nyt = ajat.filter((a) => a.alkaa <= tunti).pop() ?? ajat[ajat.length - 1];
+      document.documentElement.dataset.aika = nyt.id;
+    </script>
+  </head>
+  <body><slot /></body>
+</html>

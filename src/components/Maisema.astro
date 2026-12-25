@@ -1,0 +1,54 @@
+---
+// Kuusirivi piirretään laskemalla, mutta aina samanlaisena.
+function metsa(pohja: number, vali: number, min: number, max: number, siemen: number) {
+  let s = siemen;
+  const luku = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let polku = '';
+  for (let x = -20; x < 1460; x += vali * (0.6 + luku() * 0.8)) {
+    const k = min + luku() * (max - min);
+    const l = k * 0.2;
+    const y = pohja - k;
+    polku += `M${x.toFixed(0)} ${y.toFixed(0)}`;
+    for (const [dx, dy] of [
+      [0.45, 0.34], [0.25, 0.32], [0.75, 0.64], [0.45, 0.62], [1, 1],
+      [-1, 1], [-0.45, 0.62], [-0.75, 0.64], [-0.25, 0.32], [-0.45, 0.34],
+    ]) polku += `L${(x + dx * l).toFixed(0)} ${(y + dy * k).toFixed(0)}`;
+    polku += 'Z';
+  }
+  return polku;
+}
+const kauka = metsa(432, 17, 28, 62, 7);
+const lahi = metsa(452, 27, 60, 125, 42);
+const tahdet = Array.from({ length: 60 }, (_, i) => [(i * 397) % 1440, (i * 149) % 300, i % 5 ? 1.2 : 2.2]);
+const kimallus = [[470, 120], [486, 84], [503, 150], [522, 70], [543, 110], [566, 50]];
+---
+<svg class="maisema" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="vesi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--vesi1)" /><stop offset="1" stop-color="var(--vesi2)" />
+    </linearGradient>
+  </defs>
+  <g class="tahdet" fill="#fff">{tahdet.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+  <g class="aurinko">
+    <circle cx="830" cy="300" r="92" fill="var(--aurinko)" opacity=".18" />
+    <circle cx="830" cy="300" r="58" fill="var(--aurinko)" />
+  </g>
+  <path fill="var(--tunturi1)" d="M0 372C120 330 210 300 330 312S520 376 640 350 860 268 1010 286s230 70 430 30V450H0Z" />
+  <path fill="var(--tunturi2)" d="M0 398c150-46 300-30 430-8s260 18 390-12 240-56 360-40 180 30 260 22v100H0Z" />
+  <path fill="var(--metsa1)" d={kauka + 'M0 428H1440V460H0Z'} />
+  <path fill="var(--metsa2)" d={lahi + 'M0 448H1440V458H0Z'} />
+  <rect y="456" width="1440" height="190" fill="url(#vesi)" />
+  <g fill="var(--aurinko)" opacity=".6">
+    {kimallus.map(([y, l], i) => <rect x={830 - l / 2 + (i % 2 ? 14 : -10)} y={y} width={l} height="4" rx="2" />)}
+  </g>
+  <!-- Mökki, savu ja laituri -->
+  <path class="savu" d="M699 372c-12-16 10-24 0-42s12-26 2-46" fill="none" stroke="var(--savu)" stroke-width="7" stroke-linecap="round" />
+  <path fill="var(--ranta)" d="M560 462c50-14 90-18 150-18s110 6 170 18Z" />
+  <rect x="692" y="374" width="14" height="30" fill="#4b2a26" />
+  <path fill="#a8382c" d="M640 404l38-28 38 28v46h-76Z" /><path fill="#7f271f" d="M716 404h54v46h-54Z" />
+  <path fill="#33272b" d="M630 408l48-36h60l44 36h-60l-44-32-42 32Z" /><path fill="#f3e9dc" d="M636 408l42-32 42 32-4 3-38-28-38 28Z" />
+  <rect x="654" y="414" width="22" height="20" fill="var(--ikkuna)" stroke="#f3e9dc" stroke-width="3" />
+  <rect x="692" y="414" width="15" height="36" fill="#f3e9dc" />
+  <rect x="732" y="416" width="22" height="18" fill="var(--ikkuna)" stroke="#f3e9dc" stroke-width="3" />
+  <path fill="#6d4a3a" d="M690 456h22l34 62h-50Z" /><path fill="#40291f" d="M696 518h50v6h-50ZM700 524h5v18h-5ZM736 524h5v18h-5Z" />
+</svg>

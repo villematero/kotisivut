@@ -1,0 +1,49 @@
+---
+import Pohja from '../layouts/Pohja.astro';
+import Maisema from '../components/Maisema.astro';
+import AjanValitsin from '../components/AjanValitsin';
+import { sivusto } from '../data/sivusto';
+
+const { nimi, otsikko, esittely, kuvaus, minusta, projektit, yhteys } = sivusto;
+---
+<Pohja otsikko={nimi} kuvaus={kuvaus}>
+  <header class="alku">
+    <Maisema />
+    <nav aria-label="Päävalikko">
+      <a href="#minusta">Minusta</a>
+      <a href="#projektit">Projektit</a>
+      <a href="#yhteys">Yhteys</a>
+    </nav>
+    <div class="esittely">
+      <h1>{otsikko}</h1>
+      <p>{esittely}</p>
+      <AjanValitsin client:load />
+    </div>
+  </header>
+  <main>
+    <section id="minusta" class="minusta">
+      <h2>Minusta</h2>
+      <div>{minusta.map((kappale) => <p>{kappale}</p>)}</div>
+    </section>
+    <section id="projektit">
+      <h2>Projektit</h2>
+      <ul class="projektit">
+        {projektit.map((p) => (
+          <li>
+            <h3>{p.linkki ? <a href={p.linkki}>{p.nimi}</a> : p.nimi}</h3>
+            <p>{p.kuvaus}</p>
+            <p class="tekniikat">{p.tekniikat.join(', ')}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <footer id="yhteys">
+    <h2>Ota yhteyttä</h2>
+    <div>
+      <p>{yhteys.teksti}</p>
+      <ul>{yhteys.linkit.map((l) => <li><a href={l.osoite}>{l.nimi}</a></li>)}</ul>
+      <small>© {new Date().getFullYear()} {nimi}</small>
+    </div>
+  </footer>
+</Pohja>

@@ -1,0 +1,89 @@
+/* Vuorokaudenajat: jokaisella on oma väripaletti. */
+:root {
+  color-scheme: light;
+  --taivas1: #8fd0e6; --taivas2: #e2f4f3; --aurinko: #fff6c4; --nousu: -120px;
+  --tunturi1: #9cc7d2; --tunturi2: #6ba5ad; --metsa1: #3b7d74; --metsa2: #17483f;
+  --vesi1: #58adc0; --vesi2: #0f5269; --ranta: #2d5f3f; --ikkuna: #bfe0e8; --savu: #ffffffb0;
+  --taivasteksti: #0b2f3a; --paperi: #fff; --muste: #10272e; --korostus: #a8382c;
+}
+[data-aika='aamu'] {
+  --taivas1: #f6b9a8; --taivas2: #ffe9c9; --aurinko: #fff4d2; --nousu: -10px;
+  --tunturi1: #dba2a5; --tunturi2: #a97a92; --metsa1: #6d5a7e; --metsa2: #3a3557;
+  --vesi1: #e3a3a0; --vesi2: #5b3f63; --ranta: #4b4560; --ikkuna: #ffe2a0;
+  --taivasteksti: #3a1f38; --paperi: #fffaf6; --muste: #33203a; --korostus: #9c3150;
+}
+[data-aika='ilta'] {
+  --taivas1: #4a2a63; --taivas2: #f58b5c; --aurinko: #ffd58a; --nousu: 10px;
+  --tunturi1: #b45a6b; --tunturi2: #7e3f66; --metsa1: #4d2b55; --metsa2: #26193b;
+  --vesi1: #d8705c; --vesi2: #3a2050; --ranta: #2f2140; --ikkuna: #ffd36b; --savu: #ffffff70;
+  --taivasteksti: #fff3e6; --paperi: #fff6ef; --muste: #2d1a3c; --korostus: #b03a2e;
+}
+[data-aika='yo'] {
+  color-scheme: dark;
+  --taivas1: #0a1734; --taivas2: #2c5170; --aurinko: #eef3f5; --nousu: -130px;
+  --tunturi1: #274a66; --tunturi2: #1c3852; --metsa1: #12293f; --metsa2: #081827;
+  --vesi1: #26506b; --vesi2: #0b2036; --ranta: #0d2230; --ikkuna: #ffcf66; --savu: #ffffff38;
+  --taivasteksti: #eef6fa; --paperi: #0a1626; --muste: #e3edf3; --korostus: #ff9d85;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paperi); color: var(--muste); overflow-x: clip;
+  font: 1.0625rem/1.6 'Schibsted Grotesk Variable', system-ui, sans-serif;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+h3 { font-size: 1.35rem; line-height: 1.25; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+.alku {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--taivasteksti);
+  min-height: min(92svh, 860px); padding: 1.25rem max(5vw, 1.25rem);
+  background: linear-gradient(var(--taivas1), var(--taivas2) 65%);
+}
+.koko { min-height: 100svh; }
+.maisema { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: 76%; }
+.aurinko { transform: translateY(var(--nousu)); transition: transform 1s ease; }
+.tahdet { opacity: 0; transition: opacity .8s; }
+[data-aika='yo'] .tahdet { opacity: .8; }
+
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+nav a { padding-block: .6rem; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.esittely { max-width: 36rem; margin-top: clamp(1.5rem, 7vh, 4.5rem); }
+.esittely p { margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; max-width: 30rem; }
+
+.ajat { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.5rem; }
+.ajat button {
+  min-height: 44px; padding: 0 1rem; border: 2px solid var(--taivasteksti); border-radius: 99px;
+  background: transparent; color: var(--taivasteksti); font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.ajat button[aria-pressed='true'] { background: var(--taivasteksti); color: var(--taivas1); }
+
+section, footer {
+  padding: clamp(3.5rem, 8vw, 6.5rem) max(5vw, 1.25rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3rem;
+}
+.minusta { background: var(--vesi2); color: #fff; }
+.minusta p { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.5; max-width: 38rem; }
+.minusta p + p { margin-top: 1.25rem; }
+.projektit li { padding-block: 1.75rem; border-top: 2px solid var(--muste); }
+.projektit li:last-child { padding-bottom: 0; }
+.projektit p { margin-top: .4rem; max-width: 36rem; }
+.projektit .tekniikat { color: var(--korostus); font-weight: 600; }
+footer { background: var(--metsa2); color: #fff; }
+footer ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-block: 1.25rem 2.5rem; font-size: 1.35rem; font-weight: 600; }
+footer li a { display: inline-block; padding-block: .4rem; }
+
+@media (max-width: 700px) {
+  section, footer { grid-template-columns: minmax(0, 1fr); }
+  .maisema { height: 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
